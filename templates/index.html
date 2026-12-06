@@ -9,6 +9,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Scroll Progress Bar (Normal Mode) -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Interactive WebGL / Canvas Background (Normal Mode) -->
+    <canvas id="webgl-bg" aria-hidden="true"></canvas>
+
+    <!-- Custom Precision Cursor (Normal Mode) -->
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring"></div>
+    </div>
 
     <!-- Header / Navbar -->
     <header class="header">
@@ -22,8 +33,20 @@
             <a href="#portfolio">Portfolio</a>
             <a href="#contact">Contact</a>
         </nav>
-        <div class="menu-icon" id="menu-icon">
-            <i class="fa-solid fa-bars"></i>
+        <div class="header-controls">
+            <div class="mode-switcher" role="group" aria-label="UI Mode Switcher">
+                <button type="button" class="mode-btn active" id="btn-normal-mode" data-mode="normal" title="Normal Mode (Full Effects)">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Normal</span>
+                </button>
+                <button type="button" class="mode-btn" id="btn-simple-mode" data-mode="simple" title="Simple Mode (Clean & Minimal)">
+                    <i class="fa-solid fa-feather"></i>
+                    <span>Simple</span>
+                </button>
+            </div>
+            <div class="menu-icon" id="menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
         </div>
     </header>
 
@@ -52,6 +75,7 @@
 
     <!-- Services Section -->
     <section class="services" id="services">
+        <div class="section-index">01 / SERVICES</div>
         <h2 class="heading">My <span>Services</span></h2>
         <div class="services-container">
             <div class="services-box">
@@ -79,6 +103,7 @@
 
     <!-- Skills Section -->
     <section class="skills" id="skills">
+        <div class="section-index">02 / SKILLS</div>
         <h2 class="heading">My <span>Skills</span></h2>
         <div class="skills-container">
             <div class="skill-card">
@@ -110,6 +135,7 @@
 
     <!-- Education Section -->
     <section class="education" id="education">
+        <div class="section-index">03 / EDUCATION</div>
         <h2 class="heading">My <span>Education</span></h2>
         <div class="education-timeline">
             <div class="timeline-item">
@@ -134,6 +160,7 @@
 
     <!-- Experience Section -->
     <section class="experience" id="experience">
+        <div class="section-index">04 / EXPERIENCE</div>
         <h2 class="heading">Work <span>Experience</span></h2>
         <div class="experience-container">
             <div class="experience-box">
@@ -169,6 +196,7 @@
 
     <!-- Portfolio Section -->
     <section class="portfolio" id="portfolio">
+        <div class="section-index">05 / PORTFOLIO</div>
         <h2 class="heading">My <span>Portfolio</span></h2>
         <div class="portfolio-container">
             <div class="portfolio-box">
@@ -196,6 +224,7 @@
 
     <!-- Contact Section -->
     <section class="contact" id="contact">
+        <div class="section-index">06 / CONTACT</div>
         <h2 class="heading">Contact <span>Me</span></h2>
         <div class="contact-container">
             <div class="contact-details">
