@@ -1641,16 +1641,24 @@ section > *:not(.section-bg-figure) {
 
 .section-bg-figure {
     position: absolute;
-    top: 50%;
-    width: 390px;
-    height: 390px;
+    top: 52%;
+    width: 400px;
+    height: 400px;
     color: var(--accent-coral);
-    opacity: 0.13;
+    opacity: 0.22;
     pointer-events: none;
     z-index: 0;
     transform: translateY(-50%);
-    filter: drop-shadow(0 0 26px rgba(255, 94, 67, 0.28));
+    filter: drop-shadow(0 0 28px rgba(255, 94, 67, 0.32));
     animation: float-figure 11s ease-in-out infinite;
+}
+
+.section-bg-secondary {
+    top: 26%;
+    width: 270px;
+    height: 270px;
+    opacity: 0.15;
+    animation-delay: -5.5s;
 }
 
 .fig-spin-slow {
@@ -1711,7 +1719,10 @@ section > *:not(.section-bg-figure) {
     .section-bg-figure {
         width: 240px;
         height: 240px;
-        opacity: 0.06;
+        opacity: 0.11;
+    }
+    .section-bg-secondary {
+        display: none;
     }
     .section-bg-right {
         right: -40px;
