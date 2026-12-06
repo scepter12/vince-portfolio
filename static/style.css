@@ -1272,4 +1272,376 @@ body.simple-mode .reveal-item {
         padding: 6px 10px;
     }
 }
+
+/* =========================================================
+   DISTINCT SECTION STYLES (Normal Mode Engaging Layouts)
+   ========================================================= */
+
+/* 1. HOME: Subtle Architectural Grid Backdrop */
+body.normal-mode .home {
+    background-image: radial-gradient(rgba(255, 94, 67, 0.14) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+/* 2. SERVICES: Numbered Bento Cards with Staggered Offset */
+body.normal-mode .services-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+body.normal-mode .services-box {
+    text-align: left;
+    padding: 36px 32px;
+    border-top: 2px solid rgba(255, 94, 67, 0.25);
+}
+
+body.normal-mode .services-box:hover {
+    border-top-color: var(--accent-coral);
+}
+
+.service-num {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255, 94, 67, 0.09);
+    line-height: 1;
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+body.normal-mode .services-box:hover .service-num {
+    color: rgba(255, 94, 67, 0.22);
+}
+
+@media (min-width: 992px) {
+    body.normal-mode .services-box:nth-child(even) {
+        margin-top: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    body.normal-mode .services-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 3. SKILLS: Kinetic Marquee + Technical Proficiency Cards */
+.skills-marquee {
+    overflow: hidden;
+    width: 100%;
+    padding: 14px 0;
+    margin-bottom: 44px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(17, 18, 23, 0.45);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    gap: 28px;
+    width: max-content;
+    animation: marquee-scroll 24s linear infinite;
+}
+
+.marquee-track span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--text-gray);
+    white-space: nowrap;
+}
+
+.marquee-track span:nth-child(even) {
+    color: var(--accent-coral);
+}
+
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+body.normal-mode .skills-container {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
+}
+
+body.normal-mode .skill-card {
+    text-align: left;
+    padding: 24px 26px;
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.skill-top i {
+    margin-bottom: 0 !important;
+    font-size: 1.6rem !important;
+}
+
+.skill-cat {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-coral);
+    background: rgba(255, 94, 67, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+}
+
+.skill-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.skill-bar span {
+    display: block;
+    height: 100%;
+    width: var(--skill-level, 85%);
+    background: var(--accent-gradient);
+    border-radius: 999px;
+    box-shadow: 0 0 8px rgba(255, 94, 67, 0.45);
+}
+
+@media (max-width: 900px) {
+    body.normal-mode .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    body.normal-mode .skills-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 4. EDUCATION: Center-Axis Alternating Milestone Timeline */
+@media (min-width: 769px) {
+    body.normal-mode .education-timeline {
+        max-width: 960px;
+        border-left: none;
+        padding-left: 0;
+    }
+
+    body.normal-mode .education-timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        transform: translateX(-50%);
+        background: linear-gradient(to bottom, var(--accent-coral), rgba(255, 94, 67, 0.15));
+    }
+
+    body.normal-mode .timeline-item {
+        width: 50%;
+        padding-right: 44px;
+        text-align: right;
+    }
+
+    body.normal-mode .timeline-item:nth-child(even) {
+        margin-left: 50%;
+        padding-right: 0;
+        padding-left: 44px;
+        text-align: left;
+    }
+
+    body.normal-mode .timeline-dot {
+        left: auto;
+        right: -8px;
+    }
+
+    body.normal-mode .timeline-item:nth-child(even) .timeline-dot {
+        left: -8px;
+        right: auto;
+    }
+}
+
+/* 5. EXPERIENCE: Editorial Stacked Index Rows */
+body.normal-mode .experience-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 1000px;
+    border-top: 1px solid var(--border-color);
+}
+
+body.normal-mode .experience-box {
+    display: grid;
+    grid-template-columns: 64px 260px 1fr;
+    align-items: center;
+    gap: 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    padding: 28px 20px;
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+}
+
+body.normal-mode .experience-box:hover {
+    background: rgba(255, 94, 67, 0.05);
+    padding-left: 32px;
+    border-left: 3px solid var(--accent-coral);
+}
+
+.exp-num {
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--accent-coral);
+}
+
+body.normal-mode .experience-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 820px) {
+    body.normal-mode .experience-box {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 16px;
+    }
+}
+
+/* 6. PORTFOLIO: Alternating Split Case-Study Showcases */
+body.normal-mode .portfolio-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1040px;
+}
+
+body.normal-mode .portfolio-box {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+    border-radius: 20px;
+}
+
+body.normal-mode .portfolio-box-reverse {
+    grid-template-columns: 1fr 1.15fr;
+}
+
+body.normal-mode .portfolio-box-reverse .portfolio-img {
+    order: 2;
+    border-bottom: none;
+    border-left: 1px solid var(--border-color);
+}
+
+body.normal-mode .portfolio-img {
+    height: 100%;
+    min-height: 280px;
+    border-bottom: none;
+    border-right: 1px solid var(--border-color);
+}
+
+.project-index {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    background: rgba(7, 7, 8, 0.85);
+    border: 1px solid var(--border-color);
+    color: var(--accent-coral);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+body.normal-mode .portfolio-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px;
+}
+
+.portfolio-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.portfolio-stack span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 8px;
+}
+
+@media (max-width: 820px) {
+    body.normal-mode .portfolio-box,
+    body.normal-mode .portfolio-box-reverse {
+        grid-template-columns: 1fr;
+    }
+    body.normal-mode .portfolio-box-reverse .portfolio-img {
+        order: 0;
+        border-left: none;
+    }
+    body.normal-mode .portfolio-img {
+        height: 220px;
+        min-height: 220px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+}
+
+/* 7. CONTACT: Unified Elevated Studio Panel */
+body.normal-mode .contact-container {
+    background: rgba(7, 7, 8, 0.72);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 44px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+    body.normal-mode .contact-container {
+        padding: 24px;
+    }
+}
+
+/* =========================================================
+   SIMPLE MODE OVERRIDES FOR NEW ELEMENTS
+   ========================================================= */
+body.simple-mode .service-num,
+body.simple-mode .skills-marquee,
+body.simple-mode .skill-cat,
+body.simple-mode .skill-bar,
+body.simple-mode .exp-num,
+body.simple-mode .project-index,
+body.simple-mode .portfolio-stack {
+    display: none !important;
+}
+
+body.simple-mode .skill-top {
+    justify-content: center;
+    margin-bottom: 16px;
+}
 
