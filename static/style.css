@@ -1642,15 +1642,46 @@ section > *:not(.section-bg-figure) {
 .section-bg-figure {
     position: absolute;
     top: 50%;
-    width: 380px;
-    height: 380px;
+    width: 390px;
+    height: 390px;
     color: var(--accent-coral);
-    opacity: 0.085;
+    opacity: 0.13;
     pointer-events: none;
     z-index: 0;
     transform: translateY(-50%);
-    filter: drop-shadow(0 0 24px rgba(255, 94, 67, 0.25));
+    filter: drop-shadow(0 0 26px rgba(255, 94, 67, 0.28));
     animation: float-figure 11s ease-in-out infinite;
+}
+
+.fig-spin-slow {
+    animation: fig-rotate 28s linear infinite;
+}
+
+.fig-spin-reverse {
+    animation: fig-rotate 20s linear infinite reverse;
+}
+
+.fig-sway {
+    animation: fig-sway 5s ease-in-out infinite;
+}
+
+.fig-pulse {
+    animation: fig-pulse 3.6s ease-in-out infinite;
+}
+
+@keyframes fig-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fig-sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes fig-pulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.92); }
+    50% { opacity: 0.85; transform: scale(1.08); }
 }
 
 .section-bg-figure svg {
